@@ -4,7 +4,9 @@
 2. [[Hello World|getting-started#the-code]]
 3. [[Building|getting-started#building]]
 
-## Getting The Binaries
+#Hello World
+
+### Getting The Binaries
 
 Example for Maven:
 
@@ -22,11 +24,11 @@ Example for gradle:
 compile("com.nfl.dm.shield:glitr:x.y.z")
 ```
 
-## The Code
+### The Code
 
 todo
 
-## Building
+### Building
 
 To build:
 
