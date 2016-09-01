@@ -49,7 +49,7 @@ return GlitrBuilder.newGlitrWithRelaySupport()
 
 The two entry points into GraphQL are the two Operations (`query` and `mutation`). For the `query` Operation, begin by creating a new Viewer class with a getter method (very important as GLiTR will scan for getters). Note that the use of a top-level Viewer is required to enable the use of Relay.
 ```java
-@GraphQLDescription("Global node. Entry point needed for Relay.")
+@GlitrDescription("Global node. Entry point needed for Relay.")
 public class Viewer {
     public Root getViewer(DataFetchingEnvironment environment) {
         return new Root();
@@ -59,7 +59,7 @@ public class Viewer {
 
 Passed to the Viewer is the Root class, where the actual, underlaying GraphQL endpoints are exposed. As above, each endpoint to be exposed requires a getter. Further, the `@GlitrArgument` annotation allows a simple way to set the GraphQL Argument(s) for a given endpoint (note that multiple Arguments are supported by enclosing your `@GlitrArgument` annotations in an `@GlitrArguments` container). 
 ```java
-@GraphQLDescription("Where it all begins.")
+@GlitrDescription("Where it all begins.")
 public class Root {
 
     @Argument(name = "someDomainObject", type = String.class , nullable = true)
@@ -72,7 +72,7 @@ public class Root {
 
 The other GraphQL Operation, `mutation`, works similarly. Here, the `@GlitrArgument` annotation defines the input fields that are used during persistence and the getter is responsible for first persisting the object, then calling the requisite data fetcher required to retrieve the response requested by the client.
 ```java
-@GraphQLDescription("Where to persist something.")
+@GlitrDescription("Where to persist something.")
 public class MutationType {
 
     @Argument(name = "input", type = SomeMutationInput.class, nullable = false)
