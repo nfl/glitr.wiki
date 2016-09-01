@@ -26,6 +26,7 @@ compile("com.nfl.dm.shield:glitr:x.y.z")
 
 ### The Code
 
+To create a new GLiTR instance, simply use the builder:
 ```java
 return GlitrBuilder.newGlitrWithRelaySupport()
         .withNodeFetcherService(nodeFetcherService)
@@ -36,6 +37,7 @@ return GlitrBuilder.newGlitrWithRelaySupport()
         .build();
 ```
 
+The two entry points into GraphQL are the two Operations (`query` and `mutation`). For the `query` Operation, begin by creating a new Viewer class with a getter method (very important as GLiTR will scan for getters). Note that the use of a top-level Viewer is required to enable the use of Relay.
 ```java
 @GraphQLDescription("Global node. Entry point needed for Relay.")
 public class Viewer {
@@ -45,6 +47,7 @@ public class Viewer {
 }
 ```
 
+Passed to the Viewer is the Root class, where the actual, underlaying GraphQL endpoints are exposed. As above, each endpoint to be exposed requires a getter. Further, the `@Argument` annotation allows a simple way to set the GraphQL Argument(s) for a given endpoint (note that multiple Arguments are supported by enclosing your `@Argument` annotations in an `@Arguments` container). 
 ```java
 @GraphQLDescription("Where it all begins.")
 public class Root {
@@ -57,6 +60,7 @@ public class Root {
     }
 ```
 
+The other GraphQL Operation, `mutation`, works similarly. Here, the `@Argument` annotation defines the input fields that are used during persistence and the getter is responsible for first persisting the object, then calling the requisite data fetcher required to retrieve the response requested by the client.
 ```java
 @GraphQLDescription("Where to persist something.")
 public class MutationType {
@@ -70,6 +74,7 @@ public class MutationType {
 }
 ```
 
+Included below is a dummy domain implementation to complete the example and illustrate what one might look like. Specifics are left at the discretion of your particular needs and implementation.
 ```java
 public class SaveSomethingFunc implements RelayMutation<SomeMutationInput, SomeMutationPayload> {
 
