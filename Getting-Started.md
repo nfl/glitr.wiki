@@ -1,8 +1,8 @@
 ## Contents
 
-1. [[Getting The Binaries|getting-started#binaries]]
-2. [[Hello World|getting-started#code]]
-3. [[Building|getting-started#build]]
+1. [[Getting The Binaries|getting-started#getting-the-binaries]]
+2. [[Hello World|getting-started#the-code]]
+3. [[Building|getting-started#building]]
 
 ## Getting The Binaries
 
