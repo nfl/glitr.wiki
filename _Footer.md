@@ -1,2 +1,2 @@
-Copyright 2016 NFL Enterprises LLC.
+Copyright 2016 NFL Enterprises LLC.<br/>
 [NFL Engineers blog](https://medium.com/nfl-engineers) | Twitter [@nflengineers](http://twitter.com/nflengineers) | [Jobs](https://recruiting.adp.com/srccar/public/RTI.home?d=External&c=1123141)
