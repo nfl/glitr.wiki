@@ -1,6 +1,8 @@
-# Contents
+## Contents
 
-# Hello World
+1. [[Getting The Binaries|getting-started#binaries]]
+2. [[Hello World|getting-started#code]]
+3. [[Building|getting-started#build]]
 
 ## Getting The Binaries
 
@@ -20,7 +22,7 @@ Example for gradle:
 compile("com.nfl.dm.shield:glitr:x.y.z")
 ```
 
-## The code
+## The Code
 
 todo
 
