@@ -1,8 +1,8 @@
 ## Contents
 
 1. [[Getting The Binaries|getting-started#getting-the-binaries]]
-2. [[The Code|getting-started#the-code]]
-3. [[Building|getting-started#building]]
+2. [[Building|getting-started#building]]
+3. [[The Code|getting-started#the-code]]
 
 #Hello World
 
@@ -22,6 +22,16 @@ Example for gradle:
 
 ```gradle
 compile("com.nfl.dm.shield:glitr:x.y.z")
+```
+
+### Building
+
+To build:
+
+```
+$ git clone git@github.com:NFL/glitr.git
+$ cd glitr/
+$ ./gradlew build
 ```
 
 ### The Code
@@ -133,14 +143,4 @@ public class SomeMutationInput extends RelayMutationType {
         }
     }
 }
-```
-
-### Building
-
-To build:
-
-```
-$ git clone git@github.com:NFL/glitr.git
-$ cd glitr/
-$ ./gradlew build
 ```
