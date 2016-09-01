@@ -84,7 +84,7 @@ public class MutationType {
 }
 ```
 
-Included below is a dummy domain implementation to complete the example and illustrate what one might look like. Specifics are left at the discretion of your particular needs and implementation.
+Included below is a dummy domain implementation to complete the example and illustrate what one might look like. Specifics are left to the discretion of your particular needs.
 ```java
 public class SaveSomethingFunc implements RelayMutation<SomeMutationInput, SomeMutationPayload> {
 
