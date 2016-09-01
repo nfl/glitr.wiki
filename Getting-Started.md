@@ -43,7 +43,7 @@ return GlitrBuilder.newGlitrWithRelaySupport()
         .withQueryRoot(new Viewer())
         .withMutationRoot(new MutationType())
         // add potential custom data fetchers
-        .addCustomDataFetcherFactory(SomeAnnotation.class, someAnnotationBasedDataFetcherFactory)
+        // .addCustomDataFetcherFactory(SomeAnnotation.class, someAnnotationBasedDataFetcherFactory)
         .build();
 ```
 
@@ -57,7 +57,7 @@ public class Viewer {
 }
 ```
 
-Passed to the Viewer is the Root class, where the actual, underlaying GraphQL endpoints are exposed. As above, each endpoint to be exposed requires a getter. Further, the `@Argument` annotation allows a simple way to set the GraphQL Argument(s) for a given endpoint (note that multiple Arguments are supported by enclosing your `@Argument` annotations in an `@Arguments` container). 
+Passed to the Viewer is the Root class, where the actual, underlaying GraphQL endpoints are exposed. As above, each endpoint to be exposed requires a getter. Further, the `@GlitrArgument` annotation allows a simple way to set the GraphQL Argument(s) for a given endpoint (note that multiple Arguments are supported by enclosing your `@GlitrArgument` annotations in an `@GlitrArguments` container). 
 ```java
 @GraphQLDescription("Where it all begins.")
 public class Root {
@@ -70,7 +70,7 @@ public class Root {
     }
 ```
 
-The other GraphQL Operation, `mutation`, works similarly. Here, the `@Argument` annotation defines the input fields that are used during persistence and the getter is responsible for first persisting the object, then calling the requisite data fetcher required to retrieve the response requested by the client.
+The other GraphQL Operation, `mutation`, works similarly. Here, the `@GlitrArgument` annotation defines the input fields that are used during persistence and the getter is responsible for first persisting the object, then calling the requisite data fetcher required to retrieve the response requested by the client.
 ```java
 @GraphQLDescription("Where to persist something.")
 public class MutationType {
