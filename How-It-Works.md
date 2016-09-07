@@ -12,20 +12,14 @@ The GLiTR type registry is really the foundational element of the entire library
 
 ## What are the annotations for?
 
-#### GlitrArgument
-Identifies and defines the GraphQL arguments available for a given field. These are what can be used when querying said field.
+***GlitrArgument***: Identifies and defines the GraphQL arguments available for a given field. These are what can be used when querying said field.
 
-#### GlitrArguments
-A container for the GlitrArgument annotation, allowing multiple arguments for a given field.
+***GlitrArguments***: A container for the GlitrArgument annotation, allowing multiple arguments for a given field.
 
-#### GlitrDescription
-Allows for a string description that'll be exposed in the GraphQL schema. This is a great way to describe and document right within a codebase.
+***GlitrDescription***: Allows for a string description that'll be exposed in the GraphQL schema. This is a great way to describe and document right within a codebase.
 
-#### GlitrForwardPagingArguments
-Enables paging for given field, exposing pageInfo to clients.
+***GlitrForwardPagingArguments***: Enables paging for given field, exposing pageInfo to clients.
 
-#### GlitrIgnore
-Marks a field to be ignored during schema creation. Useful for internal variables that shouldn't litter the schema.
+***GlitrIgnore***: Marks a field to be ignored during schema creation. Useful for internal variables that shouldn't litter the schema.
 
-#### GlitrNonNull
-Denotes a field that is not optional.
+***GlitrNonNull***: Denotes a field that is not optional.
