@@ -62,7 +62,7 @@ Passed to the Viewer is the Root class, where the actual, underlaying GraphQL en
 @GlitrDescription("Where it all begins.")
 public class Root {
 
-    @Argument(name = "someDomainObject", type = String.class , nullable = true)
+    @GlitrArgument(name = "someDomainObject", type = String.class , nullable = true)
     private SomeDomainObject someDomainObject;
 
     public SomeDomainObject getSomeDomainObject() {
@@ -75,7 +75,7 @@ The other GraphQL Operation, `mutation`, works similarly. Here, the `@GlitrArgum
 @GlitrDescription("Where to persist something.")
 public class MutationType {
 
-    @Argument(name = "input", type = SomeMutationInput.class, nullable = false)
+    @GlitrArgument(name = "input", type = SomeMutationInput.class, nullable = false)
     public SomeMutationPayload getSomeMutation(DataFetchingEnvironment env) {
         SaveSomethingFunc mutation = new SaveSomethingFunc();
         MutationDataFetcher mutationDataFetcher = new MutationDataFetcher(SomeMutationInput.class, new SomeValidator(), mutation);
