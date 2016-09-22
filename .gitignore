@@ -1,0 +1,11 @@
+# Package Files #
+*.jar
+*.war
+*.ear
+
+# IDE #
+.idea
+*.iml
+
+# Phabricator #
+.phabricator-comment
