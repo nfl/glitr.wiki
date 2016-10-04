@@ -1,6 +1,11 @@
 ## Welcome to the GLiTR wiki!
 
+GliTR makes it easy to use GraphQL in Java by making schema definition, pagination and data-fetching a seamless process.
+Just use your API domain POJOs to describe your schema. 
+
+
 ### Useful links
 1. [[Getting Started|getting-started]]
-2. [[How It Works|how-it-works]]
-3. [GraphQL Specification](https://facebook.github.io/graphql/)
+2. [[Manual|manual]]
+3. [[How It Works|how-it-works]]
+4. [GraphQL Specification](https://facebook.github.io/graphql/)
