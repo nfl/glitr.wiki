@@ -354,27 +354,10 @@ Glitr glitr = GlitrBuilder.newGlitr()
 Defining data fetchers for every field can become a repetitive process. When parts of your domain are fetched in a similar way, you can create an annotation to help you to DRY.
 
 Example:
+Let say users are retrieved through a restful API. We could create a data fetcher that could handle all the fetching over a restful service.
+
+Here is an example of such data fetcher
 ```java
-@GlitrDescription("Where it all begins.")
-public class Root {
-  
-    @GlitrDescription("Retrieve a user by id.")
-    @GlitrArgument(name = "id", type = String.class, nullable = false)
-    @Rest(resource = "/users/{id}", domain = "api.nfl.com")
-    public User getUserById(DataFetchingEnvironment env) {
-        return null;
-    }
-}
-
-@Documented
-@Retention(RetentionPolicy.RUNTIME)
-@Target({ElementType.FIELD, ElementType.METHOD})
-public @interface Rest {
-    String resource();
-    String domain();
-}
-
-
 public class RestDataFetcher implements DataFetcher{
 
     private restService;
@@ -388,7 +371,35 @@ public class RestDataFetcher implements DataFetcher{
         return restService.fetch(domain, resource, environment.getArguments());
     }
 }
+```
 
+and we can create a `Rest` custom annotation to denote that a GraphQL field should be resolved using the `RestDataFetcher` we just created.
+```java
+@Documented
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.FIELD, ElementType.METHOD})
+public @interface Rest {
+    String resource();
+    String domain();
+}
+```
+
+We now add the annotation to the original getter.
+```java
+@GlitrDescription("Where it all begins.")
+public class Root {
+  
+    @GlitrDescription("Retrieve a user by id.")
+    @GlitrArgument(name = "id", type = String.class, nullable = false)
+    @Rest(resource = "/users/{id}", domain = "api.nfl.com")
+    public User getUserById(DataFetchingEnvironment env) {
+        return null;
+    }
+}
+```
+
+Finally we register the custom annotation based data fetcher with GLiTR
+```java
 ...
 Glitr glitr = GlitrBuilder.newGlitr()
                 .withQueryRoot(new Root())

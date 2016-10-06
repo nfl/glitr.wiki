@@ -13,7 +13,7 @@ Example for Maven:
 
 ```xml
 <dependency>
-    <groupId>com.nfl.dm.shield</groupId>
+    <groupId>com.nfl.glitr</groupId>
     <artifactId>glitr</artifactId>
     <version>x.y.z</version>
 </dependency>
@@ -22,7 +22,7 @@ Example for Maven:
 Example for gradle:
 
 ```gradle
-compile("com.nfl.dm.shield:glitr:x.y.z")
+compile("com.nfl.glitr:glitr:x.y.z")
 ```
 
 ### Hello World
