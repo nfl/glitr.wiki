@@ -16,24 +16,24 @@ To analyze the domain, `TypeRegistry` uses reflection to find the getters (with 
 
 ## The DataFetchers
 
-***CompositeDataFetcher***: Chain of Responsibility pattern for the servicing of a request, the `CompositeDataFetcher` will pass a request along a sequential list of DataFetchers until it handled. This implementation allows one or more DataFetchers to serve as a backup (e.g. if the element isn't found try this other DataFetcher that fetches from another source) as well as creates a more lenient system if if multiple ways of fetching have been defined but only one was intended such as when an Annotation is present for which there is an Annotation based DataFetcher defined and the developer seeks to override it's behavior without removing the Annotation.
+***CompositeDataFetcher***: Chain of Responsibility pattern for the servicing of a field resolve, the `CompositeDataFetcher` will pass a request along a sequential list of DataFetchers until it is handled. This implementation allows one or more DataFetchers to serve as a backup (e.g. if the element isn't found try this other DataFetcher that fetches from another source) as well as creates a more lenient system if if multiple ways of fetching have been defined but only one was intended such as when an Annotation is present for which there is an Annotation based DataFetcher defined and the developer seeks to override it's behavior without removing the Annotation.
 
-***OverrideDataFetcher***: TODO
+***OverrideDataFetcher***: See [[Override data fetcher outside the schema definition class|manual#override-data-fetcher-outside-the-schema-definition-class]]. It overrides whatever default data fetcher was provided by being ran first.
 
-***MutationDataFetcher***: DataFetcher used when GraphQL operation is a mutation.
+***RelayMutationDataFetcher***: DataFetcher used when GraphQL operation is a relay mutation.
 
 ***BatchedCompositeDataFetcher***: The only difference with `CompositeDataFetcher` is it implements the `BatchedDataFetcher` interface to be picked up by the `BatchedExecutionStrategy`.
 
 ## What are the annotations for?
 
-***GlitrArgument***: Identifies and defines the GraphQL arguments available for a given field. These are what can be used when querying said field.
+***@GlitrArgument***: Identifies and defines the GraphQL arguments available for a given field. These are what can be used when querying said field.
 
-***GlitrArguments***: A container for the `GlitrArgument` annotation, allowing multiple arguments for a given field.
+***@GlitrArguments***: A container for the `@GlitrArgument` annotation, allowing multiple arguments for a given field.
 
-***GlitrDescription***: Allows for a string description that'll be exposed in the GraphQL schema. This is a great way to describe and document right within a codebase.
+***@GlitrDescription***: Allows for a string description that'll be exposed in the GraphQL schema. This is a great way to describe and document right from the code.
 
-***GlitrForwardPagingArguments***: Enables paging for given field, exposing pageInfo to clients.
+***@GlitrForwardPagingArguments***: Enables paging for given field, exposing `Connection` type and `pageInfo` attribute to clients.
 
-***GlitrIgnore***: Marks a field to be ignored during schema creation. Useful for internal variables that shouldn't litter the schema.
+***@GlitrIgnore***: Marks a field to be ignored during schema creation. Useful for internal variables that shouldn't litter the schema.
 
-***GlitrNonNull***: Denotes a field that is not optional.
+***@GlitrNonNull***: Denotes a field that is not optional.

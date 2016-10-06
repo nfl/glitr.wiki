@@ -9,4 +9,5 @@ Just use your API domain POJOs to describe your schema.
 2. [[Manual|manual]]
 3. [[Examples|examples]]
 4. [[How It Works|how-it-works]]
-5. [GraphQL Specification](https://facebook.github.io/graphql/)
+5. [[Acknowledgments|acknowledgments]]
+6. [GraphQL Specification](https://facebook.github.io/graphql/)
