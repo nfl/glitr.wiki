@@ -356,7 +356,7 @@ Defining data fetchers for every field can become a repetitive process. When par
 Example:
 Let say users are retrieved through a restful API. We could create a data fetcher that could handle all the fetching over a restful service.
 
-Here is an example of such data fetcher
+Here is an example of such a data fetcher
 ```java
 public class RestDataFetcher implements DataFetcher{
 
@@ -398,7 +398,7 @@ public class Root {
 }
 ```
 
-Finally we register the custom annotation based data fetcher with GLiTR
+Finally we register the annotation and its data fetcher with GLiTR
 ```java
 ...
 Glitr glitr = GlitrBuilder.newGlitr()
@@ -410,20 +410,28 @@ Glitr glitr = GlitrBuilder.newGlitr()
 
 #### Data fetcher factory 
 
-We can go one step further and delegate the creation of the data fetchers to a factory.
+We can go one step further and delegate the creation of the data fetchers to a factory. 
+This allows the extraction of valuable data directly from the field, method, class or annotation
 
-Example:
+
+Example: Just implement `AnnotationBasedDataFetcherFactory` interface.
 ```java 
 public class RestDataFetcherFactory implements AnnotationBasedDataFetcherFactory {
 
     @Override
-    public DataFetcher create(@Nullable Field field, @Nonnull Method method, @Nonnull Class declaringClass, @Nonnull Annotation annotation) {
+    public DataFetcher create(@Nullable Field field, 
+                              @Nonnull Method method, 
+                              @Nonnull Class declaringClass, 
+                              @Nonnull Annotation annotation) {
         // extract valuable data directly from the field, method, class or annotation
         Rest restAnn = (Rest)annotation;
         return new RestDataFetcher(restAnn.resource(), restAnn.domain());
     }
 }
+```
 
+Finally we register the annotation and its factory with GLiTR
+```java
 ...
 Glitr glitr = GlitrBuilder.newGlitr()
                 .withQueryRoot(new Root())
