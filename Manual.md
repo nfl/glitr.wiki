@@ -3,7 +3,6 @@
 1. [[Schema Definition|manual#schema-definition]]
 2. [[Data Fetching|manual#data-fetching]]
 3. [[Mutations|manual#mutations]]
-4. [[Examples|manuel#examples]]
 
 # Manual
 
@@ -628,6 +627,7 @@ and register it with GLiTR.
 Glitr glitr = GlitrBuilder.newGlitrWithRelaySupport()
         .withQueryRoot(new Root())
         .withMutationRoot(new Mutation())
+        .withRelayNodeDataFetcher(new RelayNodeDataFetcher())
         .addOverride(User.class, new UserOverrideDataFetcher()) // we register the override for the User class
         .build();
 
@@ -635,12 +635,111 @@ Glitr glitr = GlitrBuilder.newGlitrWithRelaySupport()
 
 #### Node field
 
-TODO
+Relay exposes a `Node` interface type along with a `node` field for [object identification](https://facebook.github.io/relay/docs/graphql-object-identification.html).
+When GLiTR is configured with Relay support every object type registered will implements the `Node` interface, provided they expose an `id` field or getter. 
+You can disable this behavior by setting `registerAutoImplementingTypesOfNode` to `false`.
+
+Example: 
+To be in compliance with the Relay spec, one must expose the `node` field as a root endpoint.
+```java
+public class Root {
+    private User user;
+
+    @GlitrDescription("Retrieve any object type by id.")
+    @GlitrArgument(name = "id", type = String.class, nullable = false)
+    public Node getNode() {
+        return user;
+    }
+}
+```
+with the `Node` interface
+```java
+public interface Node {
+    Node getId();
+}
+```
+and an example data fetcher.
+```java
+public class RootOverride {
+
+    private nodeService;
+
+    public Node getNode(DataFetchingEnvironment environment) {
+           // retrieve passed argument
+           String nodeId = env.getArgument("id");
+           // fetch our object 
+           return nodeService.fetch(nodeId);
+    }
+}
+```
 
 #### Relay Mutations
 
-TODO
+Mutation inputs in Relay by convention should end with `Input`. So it is good practice to name your input types the same way.
+Relay also introduces a `clientMutationId` that allows the framework to track mutations and responses. ([Relay Input Object Mutations Specification](https://facebook.github.io/relay/graphql/mutations.htm))
 
-### Examples
+Example:
+Create a user with Relay compliance.
+```java
+@GlitrDescription("Root of all mutation endpoints")
+public class MutationType {
 
-TODO
+    @GlitrArgument(name = "input", type = CreateUserInput.class, nullable = false)
+    public CreateUserPayload getCreateUser(DataFetchingEnvironment env) {
+        Map inputMap = env.getArgument("input");
+        CreateUserInput input = JsonUtils.convertValue(inputMap, CreateUserInput.class);
+        // save user in db
+        User user = new User()
+                .setId(input.getId())
+                .setTodoList(input.getTodoList());
+        // format response
+        CreateUserPayload payload = new CreateUserPayload();
+        payload.setClientMutationId(input.getClientMutationId());
+        payload.setUser(user);
+        return payload;
+    }
+}
+```
+The input class
+```java
+public class CreateUserInput extends RelayMutationType {
+
+    private String id;
+    private List<Todo> todoList;
+    
+    
+    public String getId() {
+     return id;
+    }
+    
+    public CreateUserInput setId(String id) {
+     this.id = id;
+     return this;
+    }
+    
+    public List<Todo> getTodoList() {
+     return todoList;
+    }
+    
+    public CreateUserInput setTodoList(List<Todo> todoList) {
+     this.todoList = todoList;
+     return this;
+    }
+}
+```
+and the payload class.
+```java
+public class CreateUserPayload extends RelayMutationType {
+
+    private User user;
+
+    public User getUser() {
+        return user;
+    }
+
+    public CreateUserPayload setUser(User user) {
+        this.user = user;
+        return this;
+    }
+}
+```
