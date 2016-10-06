@@ -414,7 +414,7 @@ We can go one step further and delegate the creation of the data fetchers to a f
 This allows the extraction of valuable data directly from the field, method, class or annotation
 
 
-Example: Just implement `AnnotationBasedDataFetcherFactory` interface.
+Example: Just implement the `AnnotationBasedDataFetcherFactory` interface.
 ```java 
 public class RestDataFetcherFactory implements AnnotationBasedDataFetcherFactory {
 
@@ -441,7 +441,7 @@ Glitr glitr = GlitrBuilder.newGlitr()
 
 #### Order of precedence of data fetcher strategies
 
-If multiple data fetchers types are registered for the same field they will be executed in the following order: 
+If multiple data fetching strategies are registered for the same GraphQL field, they will be executed in the following order: 
 
 1. Override data fetcher outside class
 2. Override data fetcher inside class
@@ -457,7 +457,10 @@ Glitr glitr = GlitrBuilder.newGlitr()
                 .withQueryRoot(new Root())
                 .withMutationRoot(new MutationType())
                 .build();
-                
+```
+
+
+```                
 public class MutationType {
 
     @GlitrArgument(name = "createUserInput", type = CreateUserInput.class, nullable = false)
@@ -498,11 +501,11 @@ public class CreateUserInput {
 
 ### Relay Support
 
-To enable Relay, GliTR needs to be created using `newGlitrWithRelaySupport`. 
+To enable Relay, GLiTR needs to be initialized using `newGlitrWithRelaySupport`. 
 
 Example:
 ```java
-Glitr glitr = GlitrBuilder.newGlitrWithRelaySupport()
+Glitr glitr = GlitrBuilder.newGlitrWithRelaySupport() // with Relay support!
                 .withQueryRoot(new Viewer())
                 .withMutationRoot(new MutationType())
 
@@ -541,7 +544,11 @@ public class User {
         return this;
     }
 }
+```
 
+To handle pagination we create a custom data fetcher
+
+```java
 public class UserOverrideDataFetcher {
 
     public Connection getTodoList(DataFetchingEnvironment env) {
@@ -549,7 +556,9 @@ public class UserOverrideDataFetcher {
         return (Connection) new SimpleListConnection(user.getTodoList()).get(env);
     }
 }
-
+```
+and register it with GLiTR.
+```java
 ... 
 Glitr glitr = GlitrBuilder.newGlitrWithRelaySupport()
         .withQueryRoot(new Root())
