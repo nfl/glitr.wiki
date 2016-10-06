@@ -3,6 +3,7 @@
 1. [[Schema Definition|manual#schema-definition]]
 2. [[Data Fetching|manual#data-fetching]]
 3. [[Mutations|manual#mutations]]
+4. [[Examples|manuel#examples]]
 
 # Manual
 
@@ -29,7 +30,7 @@ Here is a mapping table of the supported types:
 
 ##### Creating a new Object Type
 
-Since all types are discovered and inspected by GLiTR, creating a GraphQL type is as easy as creating a POJO.
+Since all types are discovered and inspected by GLiTR, exposing a GraphQL type is as easy as creating a POJO. All public methods starting with `get` are exposed.
 
 Example:
 ```java
@@ -39,7 +40,7 @@ public class User {
     private String firstName;
     private String lastName;
 
-    public String getId() {
+    public String getId() { // `id` property is exposed
         return id;
     }
 
@@ -47,7 +48,7 @@ public class User {
         this.id = id;
     }
 
-    public Integer getAge() {
+    public Integer getAge() {  // `age` property is exposed
         return age;
     }
 
@@ -55,7 +56,7 @@ public class User {
         this.age = age;
     }
 
-    public String getFirstName() {
+    public String getFirstName() { // `firstName` property is exposed
         return firstName;
     }
 
@@ -63,7 +64,7 @@ public class User {
         this.firstName = firstName;
     }
 
-    public String getLastName() {
+    public String getLastName() { // `lastName` property is exposed
         return lastName;
     }
 
@@ -73,13 +74,19 @@ public class User {
 }
 ```
 
-Note: Only methods starting with `get` are inspected by GLiTR.
+**Note: GraphQL type names must be unique across the graph.**
 
 ##### Creating a new Interface Type
 
 Same thing for interfaces.
 
-Example: 
+Example:
+```java
+public class User implements Person {
+    ... 
+}
+```
+The `Person` interface is automatically discovered and `User` is registered as one of its implementing types.
 ```java
 public interface Person {
     Integer getAge();
@@ -94,6 +101,16 @@ Same thing for enums.
 
 Example:
 ```java
+public class User {
+    private Gender gender;
+    
+    public Gender getGender() { // `gender` property is exposed
+        return this.gender;
+    }
+}
+```
+The `Gender` enum type is automatically discovered.
+```java
 public enum Gender {
     MALE,
     FEMALE;
@@ -102,34 +119,53 @@ public enum Gender {
 
 ##### Creating a Object-Input Type
 
-Object input types are used inside GraphQL arguments. See `@GlitrArgument`
-for more details. Whenever a POJO is used as a GraphQL argument input type, it is
-registered as an object-input type. 
+Object input types are used inside [GraphQL arguments](https://facebook.github.io/graphql/#sec-Language.Arguments). See how GLiTR exposes GraphQL [Arguments](#arguments)
+for more details. 
+A GraphQL object type can be registered as either an output or input type but not both.
 
 Note: A POJO registered as an object-input type can not be used as an object type elsewhere.
 GraphQL type names must be unique.
 
 Example:
+To retrieve a user by address, with `AddressInput` being a GraphQL input type. 
 ```java
-TODO: java sample with @GlitrArgument(name = "createUser", type = CreateUserInput.class, nullable = false)
+public class Root {
+    private User user;
 
-public class CreateUserInput {
-    private String firstName;
-    private String lastName;
+    @GlitrArgument(name = "address", type = AddressInput.class, nullable = false)
+    public User getUserByAddress() {
+        return user;
+    }
+}
+```
+The configuration doesn't fundamentally change but note the name `AddressInput` is now tied to a GraphQL input type and can't be used as a GraphQL output type elsewhere.
+```java
+public class AddressInput {
+    private String addressLine1;
+    private String addressLine2;
+    private String zipcode; 
 
-    public String getFirstName() {
-        return firstName;
+    public String getAddressLine1() {
+        return addressLine1;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setAddressLine1(String addressLine1) {
+        this.addressLine1 = addressLine1;
+    }
+    
+    public String getAddressLine1() {
+            return addressLine1;
     }
 
-    public String getLastName() {
+    public void setAddressLine1(String addressLine1) {
+        this.addressLine1 = addressLine1;
+    }
+
+    public String getZipcode() {
         return lastName;
     }
 
-    public void setLastName(String lastName) {
+    public void setZipcode(String zipcode) {
         this.lastName = lastName;
     }
 }
@@ -151,7 +187,7 @@ public class User {
     private String id;
 
     @GlitrNonNull
-    public String getId() {
+    public String getId() { // 'id' is guaranteed to be non-null when data is returned from the server.
         return id;
     }
 
@@ -180,8 +216,6 @@ public class User {
 
 GraphQL allows fields to have arguments. To add an argument, annotate either getters of fields with `@GlitrArgument`.
 
-`@GlitrArgument` has multiple properties allowing to define proper behavior for the matching GraphQL argument.
-
 Example:
 ```java
 public class Root {
@@ -194,7 +228,23 @@ public class Root {
 }
 ```
 
-`@GlitrArgument` are repeatable.
+`@GlitrArgument` has multiple properties allowing to match the characteristics of GraphQL arguments.
+
+```java
+@Documented
+@Retention(RetentionPolicy.RUNTIME)
+@Target({ElementType.FIELD, ElementType.METHOD})
+public @interface GlitrArgument {
+
+    String name();
+    Class type();
+    boolean nullable() default true;
+    String defaultValue() default "No Default Value";
+    String description() default "No Description";
+}
+```
+
+`@GlitrArgument` are repeatable when used with `@GlitrArguments`.
 
 Example:
 ```java
@@ -210,8 +260,7 @@ public class Root {
 }
 ```
 
-
-##### API Description
+##### API Documentation with field description
 
 GraphQL allows fields and types to hold a description. To add a description, annotate either class or field with `@GlitrDescription`.
 
@@ -280,16 +329,26 @@ public class User {
 
 ### Data Fetching
 
-GLiTR not only makes the schema definition seamless, it also allows definition of data fetchers. 
+GLiTR not only makes the schema definition seamless, it also allows definition of data fetchers.
+
+GLiTR scans for getters (or strictly, methods starting with `get`), and by default for every declared field a [`PropertyDataFetcher`](https://github.com/graphql-java/graphql-java/blob/master/src/main/java/graphql/schema/PropertyDataFetcher.java) is registered. 
+That is enough for simple use cases where we want to expose static data inside a POJO. 
+Though, GraphQL really shines at giving the freedom to customize the data fetching logic. GLiTR makes it possible to declare different data fetching strategies for any given field. 
+
+The custom strategies available are as follow:
+
+1. Override data fetcher placed outside the schema definition class
+2. Override data fetcher placed inside the schema definition class
+3. Annotation based data fetcher
+4. Annotation based data fetcher factory
 
 #### Override data fetcher inside the schema definition class
 
-GLiTR scans for getters (or strictly, methods starting with `get`), by default a `PropertyDataFetcher` is registered. 
-That is fine for very simple scenarios where we want to expose a POJO field value. 
-Though GraphQL really shines where any field can have his custom data fetching logic. For instance users in our system could be accessible via an external API.
-To tell GliTR we need to register a custom data fetcher for a particular field we just add a `DataFetchingEnvironment` argument to the getter method.
+To override the `PropertyDataFetcher` behavior for a specific field, we overload the original method with an additional `DataFetchingEnvironment` parameter.
 
 Example:
+For instance users in our system could be accessible via an external API.
+
 ```java
 @GlitrDescription("Where it all begins.")
 public class Root {
@@ -311,10 +370,8 @@ public class Root {
 
 #### Override data fetcher outside the schema definition class
 
-Mixing schema definition and data fetching logic is handy but if you prefer having clean schema definition POJO separated from your data fetchers it's also possible.
-Add the override data fetcher to your GLiTR configuration. 
-
-*Note: The method names must match*
+Mixing schema definition and data fetching logic is handy but if you prefer having clean schema definition POJOs separated from your data fetchers it's also possible.
+To override the `PropertyDataFetcher` behavior for a specific field, we can define a method with the **exact same** name in a separate class and register an instance of that class to be inspected for overridden methods.
 
 Example:
 ```java
@@ -323,28 +380,35 @@ public class Root {
   
     @GlitrDescription("Retrieve a user by id.")
     @GlitrArgument(name = "id", type = String.class, nullable = false)
-    public User getUserById(DataFetchingEnvironment env) {
-        return null;
+    public User getUserById() { // The method names must match!
+        return null; // fine as the method execution will be overriden by our override
     }
 }
+```
+To override the data fetching of the `userById` GraphQL field, we create a separate class `RootOverride` that contains the same method name `getUserById` and takes an additional `DataFetchingEnvironment` method parameter.
 
-public class RootDataFetcher {
+```java
+public class RootOverride {
 
     // service to fetch users 
     private userService;
 
-    public User getUserById(DataFetchingEnvironment env) {
+    public User getUserById(DataFetchingEnvironment env) { // The method names must match!
         // retrieve passed argument
         String userId = env.getArgument("id");
         // fetch our user 
         return apiService.fetch(userId);
     }
 }
+```
+Note that the method signature matches the one from the `get` method declared inside the [`DataFetcher`](https://github.com/graphql-java/graphql-java/blob/master/src/main/java/graphql/schema/DataFetcher.java) interface.
 
+Finally we register the override with GLiTR.
+```java
 ...
 Glitr glitr = GlitrBuilder.newGlitr()
                 .withQueryRoot(new Root())
-                .addOverride(Root.class, new RootDataFetcher())
+                .addOverride(Root.class, new RootOverride())
                 .build();
 
 ```
@@ -373,7 +437,7 @@ public class RestDataFetcher implements DataFetcher{
 }
 ```
 
-and we can create a `Rest` custom annotation to denote that a GraphQL field should be resolved using the `RestDataFetcher` we just created.
+and we can create a `Rest` custom annotation to denote that annotated GraphQL fields should be resolved using the `RestDataFetcher` we just created.
 ```java
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
@@ -411,8 +475,7 @@ Glitr glitr = GlitrBuilder.newGlitr()
 #### Data fetcher factory 
 
 We can go one step further and delegate the creation of the data fetchers to a factory. 
-This allows the extraction of valuable data directly from the field, method, class or annotation
-
+This allows the extraction of valuable data directly from the field, method, class or annotation at creation time.
 
 Example: Just implement the `AnnotationBasedDataFetcherFactory` interface.
 ```java 
@@ -425,7 +488,7 @@ public class RestDataFetcherFactory implements AnnotationBasedDataFetcherFactory
                               @Nonnull Annotation annotation) {
         // extract valuable data directly from the field, method, class or annotation
         Rest restAnn = (Rest)annotation;
-        return new RestDataFetcher(restAnn.resource(), restAnn.domain());
+        return new RestDataFetcher(restAnn.resource(), restAnn.domain()); // create a custom data fetcher on the fly
     }
 }
 ```
@@ -445,7 +508,7 @@ If multiple data fetching strategies are registered for the same GraphQL field, 
 
 1. Override data fetcher outside class
 2. Override data fetcher inside class
-3. Data Fetcher factory if registered, or annotation based data fetcher
+3. Data Fetcher factory if registered, else use annotation based data fetcher
 
 ### Mutations
 
@@ -459,8 +522,9 @@ Glitr glitr = GlitrBuilder.newGlitr()
                 .build();
 ```
 
-
-```                
+Similar with query operations, to expose a GraphQL field just prefix the mutation name with `get`.
+So to expose a `createUser` mutation field we create a `getCreateUser` java method.
+```java                
 public class MutationType {
 
     @GlitrArgument(name = "createUserInput", type = CreateUserInput.class, nullable = false)
@@ -475,7 +539,9 @@ public class MutationType {
         return user;
     }
 }
-
+```
+The mutation takes in a `CreateUserInput` object and returns a `User` object if the operation completes successfully.
+```java
 public class CreateUserInput {
     private String firstName;
     private String lastName;
@@ -495,26 +561,25 @@ public class CreateUserInput {
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
-}
-                
+}               
 ```
 
 ### Relay Support
 
-To enable Relay, GLiTR needs to be initialized using `newGlitrWithRelaySupport`. 
+To enable Relay, just initialize GLiTR using `newGlitrWithRelaySupport`. 
 
 Example:
 ```java
 Glitr glitr = GlitrBuilder.newGlitrWithRelaySupport() // with Relay support!
                 .withQueryRoot(new Viewer())
                 .withMutationRoot(new MutationType())
-
+...
 ```
 
 #### Pagination
 
 Relay pagination introduces the concept of [`Connection`](https://facebook.github.io/relay/graphql/connections.htm) that wraps a collection into a page-information-aware object.
-To expose a collection as being pageable, annotate the field or getter with `@GlitrForwardPagingArguments`. GLiTR will expose two arguments named `first` and `after`.
+To expose a collection as being pageable, annotate the field or getter with `@GlitrForwardPagingArguments`. GLiTR will expose two GraphQL arguments named `first` and `after`.
 
 Example:
 ```java 
@@ -573,5 +638,9 @@ Glitr glitr = GlitrBuilder.newGlitrWithRelaySupport()
 TODO
 
 #### Relay Mutations
+
+TODO
+
+### Examples
 
 TODO
