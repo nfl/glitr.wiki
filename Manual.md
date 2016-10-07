@@ -154,7 +154,7 @@ public class AddressInput {
     }
     
     public String getAddressLine1() {
-            return addressLine1;
+        return addressLine1;
     }
 
     public void setAddressLine1(String addressLine1) {
@@ -162,11 +162,11 @@ public class AddressInput {
     }
 
     public String getZipcode() {
-        return lastName;
+        return zipcode;
     }
 
     public void setZipcode(String zipcode) {
-        this.lastName = lastName;
+        this.zipcode = zipcode;
     }
 }
 ```
@@ -280,7 +280,7 @@ public class Root {
 
 ##### Prevent fields from being inspected
 
-By default, GliTR scans all getters or fields in classes that are contained in the domain graph. 
+By default, GLiTR scans all getters or fields in classes that are contained in the domain graph. 
 If your POJOs hold properties or methods (which names start with `get`) that you do not want exposed in your API, annotate them with `@GlitrIgnore`. 
 
 Example:
@@ -337,10 +337,10 @@ Though, GraphQL really shines at giving the freedom to customize the data fetchi
 
 The custom strategies available are as follow:
 
-1. Override data fetcher placed outside the schema definition class
-2. Override data fetcher placed inside the schema definition class
-3. Annotation based data fetcher
-4. Annotation based data fetcher factory
+ - Override data fetcher placed outside the schema definition class
+ - Override data fetcher placed inside the schema definition class
+ - Annotation based data fetcher
+ - Annotation based data fetcher factory
 
 #### Override data fetcher inside the schema definition class
 
@@ -371,7 +371,7 @@ public class Root {
 #### Override data fetcher outside the schema definition class
 
 Mixing schema definition and data fetching logic is handy but if you prefer having clean schema definition POJOs separated from your data fetchers it's also possible.
-To override the `PropertyDataFetcher` behavior for a specific field, we can define a method with the **exact same** name in a separate class and register an instance of that class to be inspected for overridden methods.
+To override the `PropertyDataFetcher` behavior for a specific field, we can define a method with the **exact same name** in a separate class and register an instance of that class to be inspected for overridden methods.
 
 Example:
 ```java
@@ -630,7 +630,6 @@ and register it with GLiTR.
 Glitr glitr = GlitrBuilder.newGlitrWithRelaySupport()
         .withQueryRoot(new Root())
         .withMutationRoot(new Mutation())
-        .withRelayNodeDataFetcher(new RelayNodeDataFetcher())
         .addOverride(User.class, new UserOverrideDataFetcher()) // we register the override for the User class
         .build();
 
@@ -640,7 +639,14 @@ Glitr glitr = GlitrBuilder.newGlitrWithRelaySupport()
 
 Relay exposes a `Node` interface type along with a `node` field for [object identification](https://facebook.github.io/relay/docs/graphql-object-identification.html).
 When GLiTR is configured with Relay support every object type registered will implements the `Node` interface, provided they expose an `id` field or getter. 
-You can disable this behavior by setting `registerAutoImplementingTypesOfNode` to `false`.
+You can disable this behavior inside GLiTR configuration:
+```java
+... 
+Glitr glitr = GlitrBuilder.newGlitrWithRelaySupport()
+        .withQueryRoot(new Root())
+        .withMutationRoot(new Mutation())
+        .withExplicitRelayNodeScan() // classes having a `getId()` method no longer implement from `Node`
+```
 
 Example: 
 To be in compliance with the Relay spec, one must expose the `node` field as a root endpoint.
