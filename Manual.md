@@ -475,7 +475,7 @@ Glitr glitr = GlitrBuilder.newGlitr()
 #### Data fetcher factory 
 
 We can go one step further and delegate the creation of the data fetchers to a factory. 
-This allows the extraction of valuable data directly from the field, method, class or annotation at creation time.
+This allows the extraction of valuable reflection data directly from either the annotated field, the annotated method, the declaring class or the annotation itself.
 
 Example: Just implement the `AnnotationBasedDataFetcherFactory` interface.
 ```java 
