@@ -26,7 +26,7 @@ Here is a mapping table of the supported types:
 | GraphQLEnumType          | Any enum type                                                                                               |
 | GraphQLInputObjectType   | Any POJO                                                                                                    |
 | GraphQLList              | Any implementing class of [Collection](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html) |
-| GraphQLNonNull           | See @GraphQLNonNull                                                                                         |
+| GraphQLNonNull           | See @GlitrNonNull                                                                                         |
 
 ##### Creating a new Object Type
 
