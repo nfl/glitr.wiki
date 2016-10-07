@@ -695,7 +695,8 @@ public class MutationType {
 
     @GlitrArgument(name = "input", type = CreateUserInput.class, nullable = false)
     public CreateUserPayload getCreateUser(DataFetchingEnvironment env) {
-        Map inputMap = env.getArgument("input");
+        Map inputMap = env.getArgument("input"); // retrieve arguments
+        // convert map to input type
         CreateUserInput input = JsonUtils.convertValue(inputMap, CreateUserInput.class);
         // save user in db
         User user = new User()
