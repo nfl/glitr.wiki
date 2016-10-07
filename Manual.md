@@ -1,5 +1,5 @@
 ## Contents
-  
+
 1. [[Schema Definition|manual#schema-definition]]
 2. [[Data Fetching|manual#data-fetching]]
 3. [[Mutations|manual#mutations]]
@@ -74,7 +74,7 @@ public class User {
 }
 ```
 
-**Note: GraphQL type names must be unique across the graph.**
+_Note: GraphQL type names must be unique across the graph._
 
 ##### Creating a new Interface Type
 
