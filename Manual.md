@@ -123,8 +123,8 @@ Object input types are used inside [GraphQL arguments](https://facebook.github.i
 for more details. 
 A GraphQL object type can be registered as either an output or input type but not both.
 
-Note: A POJO registered as an object-input type can not be used as an object type elsewhere.
-GraphQL type names must be unique.
+_Note: A POJO registered as an object-input type can not be used as an object type elsewhere.
+GraphQL type names must be unique._
 
 Example:
 To retrieve a user by address, with `AddressInput` being a GraphQL input type. 
@@ -173,7 +173,7 @@ public class AddressInput {
 
 ##### Lists
 
-For lists, Any implementing class of [Collection](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html) is supported.
+For lists, any implementing class of [Collection](https://docs.oracle.com/javase/7/docs/api/java/util/Collection.html) is supported.
 
 #### GraphQL Type System with Annotations
 
