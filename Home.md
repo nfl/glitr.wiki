@@ -3,8 +3,6 @@
 GliTR makes it easy to use GraphQL in Java by making schema definition, pagination and data-fetching a seamless process.
 Just use your API domain POJOs to describe your schema. 
 
-
-### Useful links
 1. [[Getting Started|getting-started]]
 2. [[Manual|manual]]
 3. [[Examples|examples]]
