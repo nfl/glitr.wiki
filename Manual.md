@@ -3,6 +3,7 @@
 1. [[Schema Definition|manual#schema-definition]]
 2. [[Data Fetching|manual#data-fetching]]
 3. [[Mutations|manual#mutations]]
+4. [[Relay Support|manual#relay-support]]
 
 # Manual
 
