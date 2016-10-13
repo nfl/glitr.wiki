@@ -7,24 +7,6 @@
 
 #Getting Started
 
-### Getting The Binaries
-
-Example for Maven:
-
-```xml
-<dependency>
-    <groupId>com.nfl.glitr</groupId>
-    <artifactId>glitr</artifactId>
-    <version>x.y.z</version>
-</dependency>
-```
-
-Example for gradle:
-
-```gradle
-compile("com.nfl.glitr:glitr:x.y.z")
-```
-
 ### Hello World
 
 This is the famous "hello world" in graphql-java with GLiTR:
