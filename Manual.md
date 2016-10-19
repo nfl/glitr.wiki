@@ -12,6 +12,7 @@
 
 [graphql-java](https://github.com/graphql-java/graphql-java) is an implementation of the GraphQL specification using Java. To define a GraphQL schema, `graphql-java` requires every type and field to be explicitly registered with the library.
 While this provides a straight forward mechanism for simple apps (those with a few domain objects), it can quickly become rather hard to maintain - particularly in complex applications composed of dozen or hundreds of types.
+
 **GLiTR seeks to address this problem by lifting the burden of manual type registration, thus freeing the developer to focus on the API design.** GLiTR can in fact register all types automatically as long as they belong to the API Graph.
 
 To illustrate this, let's begin with the Todo MVC example found in `graphql-java` and then augment it with GLiTR.
@@ -94,7 +95,7 @@ public class Todo {
 ```
 With GLiTR, the GraphQL schema now maps onto the Java domain, eliminating the need for an additional class entirely. As a result, updating the schema is now as easy as updating a POJO, greatly reducing the maintenance overhead necessitated by `graphql-java`.
 
-Quick note: for the sake of brevity, we've opted to declare the `id` field data fetcher inside our domain class (i.e. added a DataFetchingEnvironment to getId). See [Override data fetcher inside the schema definition class](#override-data-fetcher-inside-the-schema-definition-class) section for more details.
+Quick note: for the sake of brevity, the `id` field data fetcher is declared inside our domain class (i.e. added a `DataFetchingEnvironment` to the `getId` method). See [Override data fetcher inside the schema definition class](#override-data-fetcher-inside-the-schema-definition-class) section for more details.
 
 To look at a full example, head to the [Todo Application](https://github.com/nfl/glitr-examples/tree/master/todo).
 
