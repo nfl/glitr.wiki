@@ -10,7 +10,7 @@
 
 ### What does it do?
 
-[graphql-java](https://github.com/graphql-java/graphql-java) is an implementation of the GraphQL specification using Java. To define a GraphQL schema in `graphql-java` requires registering every type and field explicitly with the library. 
+[graphql-java](https://github.com/graphql-java/graphql-java) is an implementation of the GraphQL specification using Java. To define a GraphQL schema in `graphql-java`, every type and field must be explicitly registered with the library.
 While this provides a straight forward mechanism for a simple apps (those with a few domain objects), can become quickly become rather hard to maintain and particularly difficult in complex applications composed of dozen or hundreds of types.
 **GLiTR seeks to address this problem by lifting the burden of manual type registration, thus freeing the developer to focus on the API design.** GLiTR can in fact register all types automatically as long as they belong to the API Graph.
 
