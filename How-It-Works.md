@@ -8,11 +8,8 @@
 The GraphQL Schema is the graphical representation of the domain that will be exposed by GraphQL for `query` and `mutation` Operations. It's worth noting that, while this is how data is exposed, it need not be how it is persisted. This decoupling is one of the major advantages of GraphQL.
 
 ## What is the TypeRegistry?
-The GLiTR type registry is really the foundational element of the entire library. It is where the bulk of the work is done and largely what drives this framework. The type registry is essentially a map of Java Classes to `GraphQLType`. It uses reflection to analyze the domain (starting with the Object passed to the `withQueryRoot` method when building a new `Glitr` Object using `GlitrBuilder`), completing two passes over the graph to build the map in its entirety.
-
-The need for the second pass has to do with the cyclical nature of most graphs. In order to avoid cyclical references breaking the system, when one is encountered, a placeholder `GraphQLTypeReference` is created and then subsequently replaced on the next pass as the required types for the creation of the real Object become available.
-
-To analyze the domain, `TypeRegistry` uses reflection to find the getters (with a sanitization check done to include boolean getters beginning with `is`), then uses the return type to either create the associated `GraphQLType` - and add it to the map - or inspect that Object, repeating the process. This is carried out for inputs (mutations) and outputs (queries), the end result being a GraphQL schema with DataFetchers mapped to their appropriate fields.
+The GLiTR type registry is really the foundational element of the library. The type registry is a map of Java Classes to `GraphQLType`. It uses reflection to analyze the domain (starting with the Object passed to the `withQueryRoot` method when building a new `Glitr` Object using `GlitrBuilder`).
+Each domain class is inspected and methods starting with `get` or `is` are registered in the schema.
 
 ## The DataFetchers
 

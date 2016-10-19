@@ -1,11 +1,127 @@
 ## Contents
 
-1. [[Schema Definition|manual#schema-definition]]
-2. [[Data Fetching|manual#data-fetching]]
-3. [[Mutations|manual#mutations]]
-4. [[Relay Support|manual#relay-support]]
+1. [[What does it do?|manual#what-does-it-do?]]
+2. [[Schema Definition|manual#schema-definition]]
+3. [[Data Fetching|manual#data-fetching]]
+4. [[Mutations|manual#mutations]]
+5. [[Relay Support|manual#relay-support]]
 
 # Manual
+
+### What does it do?
+
+[graphql-java](https://github.com/graphql-java/graphql-java) is the GraphQL implementation for java. To define a GraphQL schema in `graphql-java`, every type and field must be explicitly registered with the library. 
+It comes as straight forward for a simple app with a few domain objects but can become rather hard to maintain with complex applications composed of dozen or hundreds of types.
+**GLiTR lifts the burden of manually registering the types so the developer can focus on the API design.** In fact, GLiTR registers all types automatically as long as they belong to the API Graph.
+
+Let's look at the Todo MVC example in `graphql-java` first and then augment it with GLiTR.
+
+Here is the `Todo` java class taken from the [todomvc-relay-java](https://github.com/graphql-java/todomvc-relay-java) example:
+```java
+public class Todo {
+
+    private String id;
+
+    private String text;
+
+    private boolean complete;
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getText() {
+        return text;
+    }
+
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    public boolean isComplete() {
+        return complete;
+    }
+
+    public void setComplete(boolean complete) {
+        this.complete = complete;
+    }
+}
+```
+Along with the code that registers the `Todo` GraphQL type.
+```java
+private void createTodoType() {
+    todoType = newObject()
+            .name("Todo")
+            .field(newFieldDefinition()
+                    .name("id")
+                    .type(new GraphQLNonNull(GraphQLID))
+                    .dataFetcher(environment -> {
+                                Todo todo = (Todo) environment.getSource();
+                                return relay.toGlobalId("Todo", todo.getId());
+                            }
+                    )
+                    .build())
+            .field(newFieldDefinition()
+                    .name("text")
+                    .type(Scalars.GraphQLString)
+                    .build())
+            .field(newFieldDefinition()
+                    .name("complete")
+                    .type(Scalars.GraphQLBoolean)
+                    .build())
+            .withInterface(nodeInterface)
+            .build();
+}
+```
+
+And here is the equivalent with GLiTR.
+```java
+public class Todo {
+
+    private String id;
+
+    private String text;
+
+    private boolean complete;
+
+    public String getId() {
+        return id;
+    }
+    
+    public String getId(DataFetchingEnvironment env) {
+        Todo todo = (Todo) environment.getSource();
+        return relay.toGlobalId("Todo", todo.getId());
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getText() {
+        return text;
+    }
+
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    public boolean isComplete() {
+        return complete;
+    }
+
+    public void setComplete(boolean complete) {
+        this.complete = complete;
+    }
+}
+```
+The GraphQL schema now maps exactly to the Java domain, there is no intermediate step required. Updating the schema is as easy as updating a POJO. 
+For the sake of brevity, we opted to declare the `id` field data fetcher inside our domain class. See [Override data fetcher inside the schema definition class](#override-data-fetcher-inside-the-schema-definition-class) section for more details.
+
+To look at a full example, head to the [Todo Application](https://github.com/nfl/glitr-examples/tree/master/todo).
 
 ### Schema Definition
 
