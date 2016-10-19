@@ -1,9 +1,8 @@
 ## Contents
 
-1. [[Getting The Binaries|getting-started#getting-the-binaries]]
-2. [[Hello World|getting-started#hello-world]]
-3. [[Build It|getting-started#build-it]]
-4. [[Running the tests|getting-started#running-the-tests]]
+1. [[Hello World|getting-started#hello-world]]
+2. [[Build It|getting-started#build-it]]
+3. [[Running the tests|getting-started#running-the-tests]]
 
 #Getting Started
 
