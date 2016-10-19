@@ -10,45 +10,32 @@
 
 ### What does it do?
 
-[graphql-java](https://github.com/graphql-java/graphql-java) is the GraphQL implementation for java. To define a GraphQL schema in `graphql-java`, every type and field must be explicitly registered with the library. 
-It comes as straight forward for a simple app with a few domain objects but can become rather hard to maintain with complex applications composed of dozen or hundreds of types.
-**GLiTR lifts the burden of manually registering the types so the developer can focus on the API design.** In fact, GLiTR registers all types automatically as long as they belong to the API Graph.
+[graphql-java](https://github.com/graphql-java/graphql-java) is an implementation of the GraphQL specification using Java. To define a GraphQL schema in `graphql-java` requires registering every type and field explicitly with the library. 
+While this provides a straight forward mechanism for a simple apps (those with a few domain objects), can become quickly become rather hard to maintain and particularly difficult in complex applications composed of dozen or hundreds of types.
+**GLiTR seeks to address this problem by lifting the burden of manual type registration, thus freeing the developer to focus on the API design.** GLiTR can in fact register all types automatically as long as they belong to the API Graph.
 
-Let's look at the Todo MVC example in `graphql-java` first and then augment it with GLiTR.
+To illustrate this, let's begin with the Todo MVC example found in `graphql-java` and then augment it with GLiTR.
 
 Here is the `Todo` java class taken from the [todomvc-relay-java](https://github.com/graphql-java/todomvc-relay-java) example:
 ```java
 public class Todo {
 
     private String id;
-
     private String text;
-
     private boolean complete;
 
-    public String getId() {
-        return id;
-    }
 
-    public void setId(String id) {
-        this.id = id;
-    }
+    public String getId() { return id; }
 
-    public String getText() {
-        return text;
-    }
+    public void setId(String id) { this.id = id; }
 
-    public void setText(String text) {
-        this.text = text;
-    }
+    public String getText() { return text; }
 
-    public boolean isComplete() {
-        return complete;
-    }
+    public void setText(String text) { this.text = text; }
 
-    public void setComplete(boolean complete) {
-        this.complete = complete;
-    }
+    public boolean isComplete() { return complete; }
+
+    public void setComplete(boolean complete) { this.complete = complete; }
 }
 ```
 Along with the code that registers the `Todo` GraphQL type.
@@ -78,44 +65,31 @@ private void createTodoType() {
 }
 ```
 
-And here is the equivalent with GLiTR.
+That is a fair bit of boilerplate code needed for a simple Object and it follows that it'll increase the maintenance burden in kind. Here is the equivalent with GLiTR.
 ```java
 public class Todo {
 
     private String id;
-
     private String text;
-
     private boolean complete;
 
-    public String getId() {
-        return id;
-    }
+
+    public String getId() { return id; }
     
     public String getId(DataFetchingEnvironment env) {
         Todo todo = (Todo) environment.getSource();
         return relay.toGlobalId("Todo", todo.getId());
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
+    public void setId(String id) { this.id = id; }
 
-    public String getText() {
-        return text;
-    }
+    public String getText() { return text; }
 
-    public void setText(String text) {
-        this.text = text;
-    }
+    public void setText(String text) { this.text = text; }
 
-    public boolean isComplete() {
-        return complete;
-    }
+    public boolean isComplete() { return complete; }
 
-    public void setComplete(boolean complete) {
-        this.complete = complete;
-    }
+    public void setComplete(boolean complete) { this.complete = complete; }
 }
 ```
 The GraphQL schema now maps exactly to the Java domain, there is no intermediate step required. Updating the schema is as easy as updating a POJO. 
