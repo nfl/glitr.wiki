@@ -8,8 +8,6 @@
 
 ### Hello World
 
-This is the famous "hello world" in graphql-java with GLiTR:
-
 ```java
 import com.nfl.glitr.Glitr;
 import com.nfl.glitr.GlitrBuilder;
