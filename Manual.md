@@ -288,7 +288,7 @@ public class User {
 
 ##### Arguments
 
-GraphQL allows fields to have arguments. To add an argument, annotate either getters of fields with `@GlitrArgument`.
+GraphQL allows fields to have arguments. To add an argument, annotate either getters or fields with `@GlitrArgument`.
 
 Example:
 ```java
@@ -303,7 +303,7 @@ public class Root {
 }
 ```
 
-`@GlitrArgument` has multiple properties allowing to match the characteristics of GraphQL arguments.
+Note that `@GlitrArgument` has properties matching the characteristics of GraphQL arguments.
 
 ```java
 @Documented
@@ -319,7 +319,7 @@ public @interface GlitrArgument {
 }
 ```
 
-`@GlitrArgument` are repeatable when used with `@GlitrArguments`.
+`@GlitrArgument` is also repeatable when used within a `@GlitrArguments` container.
 
 Example:
 ```java
@@ -330,7 +330,8 @@ public class Root {
 
     @GlitrArguments({
         @GlitrArgument(name = "firstName", type = String.class, nullable = false),
-        @GlitrArgument(name = "lastName", type = String.class, nullable = false)})
+        @GlitrArgument(name = "lastName", type = String.class, nullable = false)
+    })
     public List<User> getUsersByFirstNameAndLastName() {
         return users;
     }
@@ -360,7 +361,7 @@ public class Root {
 ##### Prevent fields from being inspected
 
 By default, GLiTR scans all getters or fields in classes that are contained in the domain graph. 
-If your POJOs hold properties or methods (which names start with `get`) that you do not want exposed in your API, annotate them with `@GlitrIgnore`. 
+If your POJOs hold properties or methods (whose names start with `get`) that you do not want exposed in your API, annotate them with `@GlitrIgnore`. 
 
 Example:
 ```java
@@ -372,6 +373,7 @@ public class User {
     private Integer age; // age property won't be exposed
     private String firstName;
     private String lastName;
+
 
     public String getId() { return id; }
 
