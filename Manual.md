@@ -92,8 +92,9 @@ public class Todo {
     public void setComplete(boolean complete) { this.complete = complete; }
 }
 ```
-The GraphQL schema now maps exactly to the Java domain, there is no intermediate step required. Updating the schema is as easy as updating a POJO. 
-For the sake of brevity, we opted to declare the `id` field data fetcher inside our domain class. See [Override data fetcher inside the schema definition class](#override-data-fetcher-inside-the-schema-definition-class) section for more details.
+With GLiTR, the GraphQL schema now maps onto the Java domain, eliminating the need for an additional class entirely. As a result, updating the schema is now as easy as updating a POJO, greatly reducing the maintenance overhead necessitated by `graphql-java`.
+
+Quick note: for the sake of brevity, we've opted to declare the `id` field data fetcher inside our domain class (i.e. added a DataFetchingEnvironment to getId). See [Override data fetcher inside the schema definition class](#override-data-fetcher-inside-the-schema-definition-class) section for more details.
 
 To look at a full example, head to the [Todo Application](https://github.com/nfl/glitr-examples/tree/master/todo).
 
