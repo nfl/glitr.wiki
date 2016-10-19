@@ -126,42 +126,36 @@ Since all types are discovered and inspected by GLiTR, exposing a GraphQL type i
 Example:
 ```java
 public class User {
+
     private String id;
     private Integer age;
     private String firstName;
     private String lastName;
 
+
     public String getId() { // `id` property is exposed
         return id;
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
+    public void setId(String id) { this.id = id; }
 
     public Integer getAge() {  // `age` property is exposed
         return age;
     }
 
-    public void setAge(Integer age) {
-        this.age = age;
-    }
+    public void setAge(Integer age) { this.age = age; }
 
     public String getFirstName() { // `firstName` property is exposed
         return firstName;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
 
     public String getLastName() { // `lastName` property is exposed
         return lastName;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
+    public void setLastName(String lastName) { this.lastName = lastName; }
 }
 ```
 
