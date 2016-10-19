@@ -215,6 +215,7 @@ Example:
 To retrieve a user by address, with `AddressInput` being a GraphQL input type. 
 ```java
 public class Root {
+
     private User user;
 
     @GlitrArgument(name = "address", type = AddressInput.class, nullable = false)
@@ -226,33 +227,23 @@ public class Root {
 The configuration doesn't fundamentally change but note the name `AddressInput` is now tied to a GraphQL input type and can't be used as a GraphQL output type elsewhere.
 ```java
 public class AddressInput {
+
     private String addressLine1;
     private String addressLine2;
     private String zipcode; 
 
-    public String getAddressLine1() {
-        return addressLine1;
-    }
 
-    public void setAddressLine1(String addressLine1) {
-        this.addressLine1 = addressLine1;
-    }
+    public String getAddressLine1() { return addressLine1; }
+
+    public void setAddressLine1(String addressLine1) { this.addressLine1 = addressLine1; }
     
-    public String getAddressLine1() {
-        return addressLine1;
-    }
+    public String getAddressLine2() { return addressLine2; }
 
-    public void setAddressLine1(String addressLine1) {
-        this.addressLine1 = addressLine1;
-    }
+    public void setAddressLine2(String addressLine2) {this.addressLine2 = addressLine2; }
 
-    public String getZipcode() {
-        return zipcode;
-    }
+    public String getZipcode() { return zipcode; }
 
-    public void setZipcode(String zipcode) {
-        this.zipcode = zipcode;
-    }
+    public void setZipcode(String zipcode) { this.zipcode = zipcode; }
 }
 ```
 
@@ -269,31 +260,29 @@ To declare a type as being non null annotate either getters or fields with `@Gli
 Example:
 ```java
 public class User {
+
     private String id;
+
 
     @GlitrNonNull
     public String getId() { // 'id' is guaranteed to be non-null when data is returned from the server.
         return id;
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
+    public void setId(String id) { this.id = id; }
 }
 ```
 or 
 ```java
 public class User {
+
     @GlitrNonNull
     private String id;
 
-    public String getId() {
-        return id;
-    }
 
-    public void setId(String id) {
-        this.id = id;
-    }
+    public String getId() { return id; }
+
+    public void setId(String id) { this.id = id; }
 }
 ```
 
@@ -304,6 +293,7 @@ GraphQL allows fields to have arguments. To add an argument, annotate either get
 Example:
 ```java
 public class Root {
+
     private User user;
 
     @GlitrArgument(name = "id", type = String.class, nullable = false)
@@ -334,7 +324,9 @@ public @interface GlitrArgument {
 Example:
 ```java
 public class Root {
+
     private List<User> users;
+
 
     @GlitrArguments({
         @GlitrArgument(name = "firstName", type = String.class, nullable = false),
@@ -353,7 +345,9 @@ Example:
 ```java
 @GlitrDescription("Where it all begins.")
 public class Root {
+
     private User user;
+
 
     @GlitrDescription("Retrieve a user by id.")
     @GlitrArgument(name = "id", type = String.class, nullable = false)
@@ -372,43 +366,28 @@ Example:
 ```java
 @GlitrDescription("A user in the system.")
 public class User {
+
     private String id;
     @GlitrIgnore 
     private Integer age; // age property won't be exposed
     private String firstName;
     private String lastName;
 
-    public String getId() {
-        return id;
-    }
+    public String getId() { return id; }
 
-    public void setId(String id) {
-        this.id = id;
-    }
+    public void setId(String id) { this.id = id; }
 
-    public Integer getAge() {
-        return age;
-    }
+    public Integer getAge() { return age; }
 
-    public void setAge(Integer age) {
-        this.age = age;
-    }
+    public void setAge(Integer age) { this.age = age; }
 
-    public String getFirstName() {
-        return firstName;
-    }
+    public String getFirstName() { return firstName; }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
 
-    public String getLastName() {
-        return lastName;
-    }
+    public String getLastName() { return lastName; }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
+    public void setLastName(String lastName) { this.lastName = lastName; }
 }
 ```
 
@@ -437,10 +416,12 @@ For instance users in our system could be accessible via an external API.
 ```java
 @GlitrDescription("Where it all begins.")
 public class Root {
+
     private User user;
 
     // service to fetch users 
     private userService;
+
 
     @GlitrDescription("Retrieve a user by id.")
     @GlitrArgument(name = "id", type = String.class, nullable = false)
@@ -478,6 +459,7 @@ public class RootOverride {
     // service to fetch users 
     private userService;
 
+
     public User getUserById(DataFetchingEnvironment env) { // The method names must match!
         // retrieve passed argument
         String userId = env.getArgument("id");
@@ -510,7 +492,8 @@ Here is an example of such a data fetcher
 public class RestDataFetcher implements DataFetcher{
 
     private restService;
-    
+
+
     public RestDataFetcher(String resource, String domain) {
         this.domain = domain;
         this.resource = resource;
@@ -630,24 +613,18 @@ public class MutationType {
 The mutation takes in a `CreateUserInput` object and returns a `User` object if the operation completes successfully.
 ```java
 public class CreateUserInput {
+
     private String firstName;
     private String lastName;
+
     
-    public String getFirstName() {
-        return this.firstName;
-    }
+    public String getFirstName() { return this.firstName; }
     
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
     
-    public String getLastName() {
-        return this.lastName;
-    }
+    public String getLastName() { return this.lastName; }
     
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
+    public void setLastName(String lastName) { this.lastName = lastName; }
 }               
 ```
 
@@ -678,18 +655,14 @@ public class User {
     private List<Todo> todoList;
 
 
-    public String getId() {
-        return id;
-    }
+    public String getId() { return id; }
 
     public User setId(String id) {
         this.id = id;
         return this;
     }
 
-    public List<Todo> getTodoList() {
-        return todoList;
-    }
+    public List<Todo> getTodoList() { return todoList; }
 
     public User setTodoList(List<Todo> todoList) {
         this.todoList = todoList;
@@ -737,7 +710,9 @@ Example:
 To be in compliance with the Relay spec, one must expose the `node` field as a root endpoint.
 ```java
 public class Root {
+
     private User user;
+
 
     @GlitrDescription("Retrieve any object type by id.")
     @GlitrArgument(name = "id", type = String.class, nullable = false)
@@ -757,6 +732,7 @@ and an example data fetcher.
 public class RootOverride {
 
     private nodeService;
+
 
     public Node getNode(DataFetchingEnvironment environment) {
            // retrieve passed argument
@@ -803,18 +779,14 @@ public class CreateUserInput extends RelayMutationType {
     private List<Todo> todoList;
     
     
-    public String getId() {
-     return id;
-    }
+    public String getId() { return id; }
     
     public CreateUserInput setId(String id) {
      this.id = id;
      return this;
     }
     
-    public List<Todo> getTodoList() {
-     return todoList;
-    }
+    public List<Todo> getTodoList() { return todoList; }
     
     public CreateUserInput setTodoList(List<Todo> todoList) {
      this.todoList = todoList;
@@ -828,9 +800,8 @@ public class CreateUserPayload extends RelayMutationType {
 
     private User user;
 
-    public User getUser() {
-        return user;
-    }
+
+    public User getUser() { return user; }
 
     public CreateUserPayload setUser(User user) {
         this.user = user;
