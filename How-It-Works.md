@@ -15,7 +15,7 @@ Each domain class is inspected and methods starting with `get` or `is` are regis
 
 ***CompositeDataFetcher***: Chain of Responsibility pattern for the servicing of a field resolve, the `CompositeDataFetcher` will pass a request along a sequential list of DataFetchers until it is handled. This implementation allows one or more DataFetchers to serve as a backup (e.g. if the element isn't found try this other DataFetcher that fetches from another source) as well as creates a more lenient system if if multiple ways of fetching have been defined but only one was intended such as when an Annotation is present for which there is an Annotation based DataFetcher defined and the developer seeks to override it's behavior without removing the Annotation.
 
-***OverrideDataFetcher***: See [[Override data fetcher outside the schema definition class|manual#override-data-fetcher-outside-the-schema-definition-class]]. It overrides whatever default data fetcher was provided by being ran first.
+***OverrideDataFetcher***: Overrides whatever default data fetcher was provided. See [[Override data fetcher outside the schema definition class|manual#override-data-fetcher-outside-the-schema-definition-class]].
 
 ***RelayMutationDataFetcher***: DataFetcher used when GraphQL operation is a relay mutation.
 
