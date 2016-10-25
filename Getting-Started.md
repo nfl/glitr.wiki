@@ -1,10 +1,29 @@
 ## Contents
 
-1. [[Hello World|getting-started#hello-world]]
-2. [[Build It|getting-started#build-it]]
-3. [[Running the tests|getting-started#running-the-tests]]
+1. [[Hello World|getting-started#getting-the-binaries]]
+2. [[Hello World|getting-started#hello-world]]
+3. [[Build It|getting-started#build-it]]
+4. [[Running the tests|getting-started#running-the-tests]]
 
 #Getting Started
+
+### Getting the Binaries
+
+Example for Maven:
+
+```xml
+<dependency>
+    <groupId>com.nfl.glitr</groupId>
+    <artifactId>glitr</artifactId>
+    <version>x.y.z</version>
+</dependency>
+```
+
+Example for gradle:
+
+```gradle
+compile("com.nfl.glitr:glitr:x.y.z")
+```
 
 ### Hello World
 
