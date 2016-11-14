@@ -634,11 +634,12 @@ public class CreateUserInput {
 
 ### Relay Support
 
-To enable Relay, just initialize GLiTR using `newGlitrWithRelaySupport`. 
+To enable Relay, just add `withRelay()` when initializing GLiTR.
 
 Example:
 ```java
-Glitr glitr = GlitrBuilder.newGlitrWithRelaySupport() // with Relay support!
+Glitr glitr = GlitrBuilder.newGlitr()
+                .withRelay() // with Relay support!
                 .withQueryRoot(new Viewer())
                 .withMutationRoot(new MutationType())
 ...
@@ -689,7 +690,8 @@ public class UserOverrideDataFetcher {
 and register it with GLiTR.
 ```java
 ... 
-Glitr glitr = GlitrBuilder.newGlitrWithRelaySupport()
+Glitr glitr = GlitrBuilder.newGlitr()
+        .withRelay()
         .withQueryRoot(new Root())
         .withMutationRoot(new Mutation())
         .addOverride(User.class, new UserOverrideDataFetcher()) // we register the override for the User class
@@ -704,7 +706,8 @@ When GLiTR is configured with Relay support every object type registered will im
 You can disable this behavior inside GLiTR configuration:
 ```java
 ... 
-Glitr glitr = GlitrBuilder.newGlitrWithRelaySupport()
+Glitr glitr = GlitrBuilder.newGlitr()
+        .withRelay()
         .withQueryRoot(new Root())
         .withMutationRoot(new Mutation())
         .withExplicitRelayNodeScan() // classes having a `getId()` method no longer implement from `Node`
